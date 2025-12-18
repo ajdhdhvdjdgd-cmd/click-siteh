@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .count {
+      font-size: 42px;
+      margin: 20px 0;
+    }
+    button {
+      background: #00ff99;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    .small {
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Site de Click</h1>
+    <div class="count" id="count">0</div>
+    <button onclick="clicar()">CLIQUE AQUI</button>
+    <div class="small">feito por Adriano</div>
+  </div>
+
+  <script>
+    let total = localStorage.getItem('cliques') || 0;
+    const countEl = document.getElementById('count');
+    countEl.innerText = total;
+
+    function clicar() {
+      total++;
+      countEl.innerText = total;
+      localStorage.setItem('cliques', total);
+    }
+  </script>
+</body>
+</html>
